@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Seleksi PPDB - SMA QT Yanbu'ul Qur'an 1 Pati</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-emerald-50/40 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="backToMenu()">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center shadow-inner shrink-0">
+          YQ
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">Seleksi Penerimaan Siswa Baru</h1>
+          <p class="text-xs text-emerald-200">SMA QT Yanbu'ul Qur'an 1 Pati</p>
+        </div>
+      </div>
+      <div id="clock" class="text-xs sm:text-sm font-mono bg-emerald-800/80 border border-emerald-700 px-3 py-1.5 rounded-lg text-amber-300 shrink-0">
+        --:--:-- WIB
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN 1: MENU UTAMA PILIHAN SOAL -->
+  <main id="menu-view" class="max-w-5xl w-full mx-auto px-4 py-8 flex-1 flex flex-col gap-6">
+    <!-- Hero / Progress -->
+    <div class="bg-white border border-emerald-100 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mb-2">
+          Portal Ujian Seleksi
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pilih Jenis Soal Ujian</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Pilih salah satu sesi di bawah untuk mulai mengerjakan. Waktu pengerjaan akan berjalan otomatis.
+        </p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 text-center shrink-0">
+        <div class="text-xs text-emerald-700 font-semibold">Progres Selesai</div>
+        <div class="text-2xl font-extrabold text-emerald-900" id="progress-text">0 / 4</div>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Soal -->
+    <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Kartu di-render lewat JS -->
+    </div>
+
+    <!-- Panduan Singkat -->
+    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 text-sm text-amber-950">
+      <div class="font-bold mb-1.5">Petunjuk Singkat Pengerjaan:</div>
+      <ul class="list-disc list-inside space-y-1 text-amber-900/90 text-xs sm:text-sm">
+        <li>Klik kartu sesi ujian untuk membuka formulir soal.</li>
+        <li>Pastikan Anda menekan tombol <b>Kirim / Submit</b> di bagian bawah Google Form.</li>
+        <li>Setelah berhasil mengirim jawaban, klik tombol <b>Tandai Selesai Dikerjakan</b> di bagian atas layar.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- HALAMAN 2: EMBED FORM & TIMER -->
+  <main id="exam-view" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col gap-3">
+    <!-- Bar Kontrol & Timer -->
+    <div class="bg-white border border-emerald-100 rounded-xl p-3 sm:px-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <button onclick="backToMenu()" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition shrink-0">
+          ← Menu
+        </button>
+        <div>
+          <div class="flex items-center gap-2 mb-0.5">
+            <span id="active-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+              Sesi 1
+            </span>
+            <span id="active-done-badge" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
+              ✓ Sudah Dikerjakan
+            </span>
+          </div>
+          <h2 id="active-title" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">Memuat...</h2>
+        </div>
+      </div>
+
+      <!-- Timer & Tombol Aksi -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm px-3 py-2 rounded-lg shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="timer-dot"></span>
+          <span id="elapsed-timer">00:00:00</span>
+        </div>
+
+        <button id="btn-mark-done" onclick="markCurrentDone()"
+          class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-sm">
+          ✓ Tandai Selesai Dikerjakan
+        </button>
+
+        <a id="active-external" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-2 text-xs font-semibold rounded-lg border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
+          Buka di Tab Baru ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Container Embed -->
+    <div class="relative bg-white border border-emerald-100 rounded-2xl shadow-sm overflow-hidden flex-1 min-h-[72vh]">
+      <div id="loader" class="absolute inset-0 bg-white/95 flex flex-col items-center justify-center gap-3 z-10">
+        <div class="w-8 h-8 border-4 border-emerald-200 border-t-emerald-700 rounded-full animate-spin"></div>
+        <p class="text-sm text-slate-600 font-medium">Memuat formulir ujian...</p>
+      </div>
+
+      <iframe
+        id="form-frame"
+        src=""
+        class="w-full h-[75vh] min-h-[600px] border-0"
+        title="Formulir Seleksi PPDB"
+        onload="hideLoader()">
+        Memuat…
+      </iframe>
+    </div>
+
+    <p class="text-center text-xs text-slate-500 pb-2">
+      Jika formulir tidak tampil penuh, silakan klik tombol <b>Buka di Tab Baru ↗</b> di atas lalu kembali ke sini untuk menandai selesai.
+    </p>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const exams = [
+      {
+        id: 'mapel-un',
+        badge: 'Sesi 1',
+        label: 'Soal Mapel UN',
+        desc: 'Tes akademik mata pelajaran ujian nasional.',
+        shortUrl: 'https://forms.gle/fCiR66kowcykhpGb7',
+        embedUrl: 'https://forms.gle/fCiR66kowcykhpGb7'
+      },
+      {
+        id: 'psikotes',
+        badge: 'Sesi 2',
+        label: 'Psikotes',
+        desc: 'Tes potensi akademik dan penalaran dasar.',
+        shortUrl: 'https://forms.gle/mXsKU517Q5N7fVPC8',
+        embedUrl: 'https://forms.gle/mXsKU517Q5N7fVPC8'
+      },
+      {
+        id: 'imla-pegon',
+        badge: 'Sesi 3',
+        label: 'Imla Pegon',
+        desc: 'Penilaian kemampuan baca tulis Arab Pegon.',
+        shortUrl: 'https://forms.gle/XGURMK8a8s4C44v27',
+        embedUrl: 'https://forms.gle/XGURMK8a8s4C44v27'
+      },
+      {
+        id: 'bahasa-asing',
+        badge: 'Sesi 4',
+        label: 'Bahasa Asing',
+        desc: 'Tes kemampuan dasar bahasa asing.',
+        shortUrl: 'https://forms.gle/PoZ6bnRzr192RhCZ9',
+        embedUrl: 'https://forms.gle/PoZ6bnRzr192RhCZ9'
+      }
+    ];
+
+    const STORAGE_KEY = 'ppdb_smaqtyq1_status_v1';
+    let progress = loadProgress();
+    let activeExamId = null;
+    let timerInterval = null;
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function formatDuration(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const secs = String(s % 60).padStart(2, '0');
+      return `${hrs}:${mins}:${secs}`;
+    }
+
+    function getElapsedSeconds(itemState) {
+      if (!itemState) return 0;
+      if (itemState.done) return itemState.elapsed || 0;
+      const running = itemState.startedAt ? Math.floor((Date.now() - itemState.startedAt) / 1000) : 0;
+      return (itemState.elapsed || 0) + running;
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('cards-grid');
+      let doneCount = 0;
+
+      grid.innerHTML = exams.map((exam) => {
+        const state = progress[exam.id] || {};
+        const isDone = Boolean(state.done);
+        if (isDone) doneCount++;
+
+        const durationText = (state.elapsed || state.startedAt)
+          ? formatDuration(getElapsedSeconds(state))
+          : null;
+
+        return `
+          <div onclick="openExam('${exam.id}')"
+            class="group cursor-pointer bg-white border ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-emerald-100 hover:border-emerald-400'} rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-md">
+                  ${exam.badge}
+                </span>
+                ${isDone
+                  ? `<span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">✓ Sudah Dikerjakan</span>`
+                  : `<span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Belum Dikerjakan</span>`
+                }
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-800 transition">${exam.label}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">${exam.desc}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <div class="text-xs text-slate-500 font-mono">
+                ${durationText ? `Waktu: <b class="text-slate-800">${durationText}</b>` : 'Siap dimulai'}
+              </div>
+              <span class="text-xs font-bold ${isDone ? 'text-emerald-700' : 'text-amber-700'} group-hover:translate-x-0.5 transition">
+                ${isDone ? 'Lihat Form →' : 'Mulai Kerjakan →'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('progress-text').textContent = `${doneCount} / ${exams.length}`;
+    }
+
+    function openExam(id) {
+      const exam = exams.find(e => e.id === id);
+      if (!exam) return;
+
+      activeExamId = id;
+      if (!progress[id]) {
+        progress[id] = { elapsed: 0, done: false, startedAt: Date.now() };
+      } else if (!progress[id].done && !progress[id].startedAt) {
+        progress[id].startedAt = Date.now();
+      }
+      saveProgress();
+
+      document.getElementById('menu-view').classList.add('hidden');
+      document.getElementById('exam-view').classList.remove('hidden');
+
+      document.getElementById('active-badge').textContent = exam.badge;
+      document.getElementById('active-title').textContent = `Ujian Seleksi — ${exam.label}`;
+      document.getElementById('active-external').href = exam.shortUrl;
+
+      updateExamStatusUI();
+
+      document.getElementById('loader').classList.remove('hidden');
+      document.getElementById('form-frame').src = exam.embedUrl;
+
+      startTimerLoop();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToMenu() {
+      if (activeExamId && progress[activeExamId] && !progress[activeExamId].done) {
+        const state = progress[activeExamId];
+        if (state.startedAt) {
+          state.elapsed = (state.elapsed || 0) + Math.floor((Date.now() - state.startedAt) / 1000);
+          state.startedAt = null;
+          saveProgress();
+        }
+      }
+      stopTimerLoop();
+      activeExamId = null;
+      document.getElementById('form-frame').src = '';
+      document.getElementById('exam-view').classList.add('hidden');
+      document.getElementById('menu-view').classList.remove('hidden');
+      renderMenu();
+    }
+
+    function markCurrentDone() {
+      if (!activeExamId) return;
+      const state = progress[activeExamId] || { elapsed: 0, done: false };
+      if (!state.done) {
+        if (state.startedAt) {
+          state.elapsed = (state.elapsed || 0) + Math.floor((Date.now() - state.startedAt) / 1000);
+          state.startedAt = null;
+        }
+        state.done = true;
+        progress[activeExamId] = state;
+        saveProgress();
+        updateExamStatusUI();
+        showToast('Status disimpan: Sudah Dikerjakan!');
+        setTimeout(() => backToMenu(), 900);
+      }
+    }
+
+    function updateExamStatusUI() {
+      const state = progress[activeExamId] || {};
+      const doneBadge = document.getElementById('active-done-badge');
+      const btnDone = document.getElementById('btn-mark-done');
+      const dot = document.getElementById('timer-dot');
+
+      if (state.done) {
+        doneBadge.classList.remove('hidden');
+        btnDone.textContent = '✓ Selesai';
+        btnDone.disabled = true;
+        btnDone.className = 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-800 cursor-default';
+        dot.classList.remove('animate-pulse', 'bg-amber-400');
+        dot.classList.add('bg-emerald-400');
+      } else {
+        doneBadge.classList.add('hidden');
+        btnDone.textContent = '✓ Tandai Selesai Dikerjakan';
+        btnDone.disabled = false;
+        btnDone.className = 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-sm';
+        dot.classList.add('animate-pulse', 'bg-amber-400');
+        dot.classList.remove('bg-emerald-400');
+      }
+      document.getElementById('elapsed-timer').textContent = formatDuration(getElapsedSeconds(state));
+    }
+
+    function startTimerLoop() {
+      stopTimerLoop();
+      timerInterval = setInterval(() => {
+        if (!activeExamId) return;
+        const state = progress[activeExamId];
+        document.getElementById('elapsed-timer').textContent = formatDuration(getElapsedSeconds(state));
+      }, 1000);
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function hideLoader() {
+      document.getElementById('loader').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).replace(/\./g, ':');
+      document.getElementById('clock').textContent = `${timeStr} WIB`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderMenu();
+  </script>
+</body>
+</html>
