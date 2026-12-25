@@ -41,11 +41,11 @@
     <div class="bg-white border border-emerald-100 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mb-2">
-          Portal Ujian Seleksi • 2 Sesi @ 90 Menit
+          Portal Ujian Seleksi • Timer per Mapel
         </span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pilih Jenis Soal Ujian</h2>
         <p class="text-sm text-slate-500 mt-1">
-          Pembagian sesi disusun berdasarkan beban soal. Setiap sesi memiliki hitung mundur 90 menit saat pertama dibuka.
+          Setiap mapel memiliki hitung mundur sesuai rekomendasi waktu saat pertama kali dibuka.
         </p>
       </div>
       <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3 text-center shrink-0">
@@ -58,10 +58,10 @@
     <section class="flex flex-col gap-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
         <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">
-          Sesi 1 — 90 Menit (1,5 Jam)
+          Sesi 1 — Total Rekomendasi 90 Menit
         </h3>
-        <span id="session-1-timer" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md w-fit">
-          Sisa Sesi 1: 01:30:00
+        <span class="text-xs font-semibold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md w-fit">
+          Mapel Umum (70 mnt) + Psikotes (20 mnt)
         </span>
       </div>
       <div id="session-1-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
@@ -71,10 +71,10 @@
     <section class="flex flex-col gap-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
         <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">
-          Sesi 2 — 90 Menit (1,5 Jam)
+          Sesi 2 — Total Rekomendasi 90 Menit
         </h3>
-        <span id="session-2-timer" class="text-xs font-mono font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md w-fit">
-          Sisa Sesi 2: 01:30:00
+        <span class="text-xs font-semibold text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md w-fit">
+          Bahasa Asing (50 mnt) + Imla Pegon (40 mnt)
         </span>
       </div>
       <div id="session-2-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
@@ -82,16 +82,16 @@
 
     <!-- Panduan Singkat -->
     <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 text-sm text-amber-950">
-      <div class="font-bold mb-1.5">Petunjuk Singkat & Rekomendasi Waktu:</div>
+      <div class="font-bold mb-1.5">Petunjuk Singkat Pengerjaan:</div>
       <ul class="list-disc list-inside space-y-1 text-amber-900/90 text-xs sm:text-sm">
-        <li><b>Sesi 1 (90 menit):</b> Mapel Umum (~70 menit) + Psikotes (~20 menit).</li>
-        <li><b>Sesi 2 (90 menit):</b> Bahasa Asing (~50 menit) + Imla Pegon (~40 menit).</li>
+        <li>Timer hitung mundur berjalan otomatis sesuai durasi rekomendasi tiap mapel.</li>
         <li>Pastikan menekan <b>Kirim / Submit</b> di Google Form, lalu klik <b>Tandai Selesai Dikerjakan</b>.</li>
+        <li>Jika waktu habis sebelum submit, segera selesaikan pengiriman jawaban di formulir.</li>
       </ul>
     </div>
   </main>
 
-  <!-- HALAMAN 2: EMBED FORM & TIMER -->
+  <!-- HALAMAN 2: EMBED FORM & COUNTDOWN -->
   <main id="exam-view" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 flex flex-col gap-3">
     <!-- Bar Kontrol & Timer -->
     <div class="bg-white border border-emerald-100 rounded-xl p-3 sm:px-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -105,7 +105,7 @@
               Sesi 1
             </span>
             <span id="active-rec" class="text-[11px] font-semibold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md">
-              Rekomendasi: 70 mnt
+              Durasi: 70 mnt
             </span>
             <span id="active-done-badge" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
               ✓ Sudah Dikerjakan
@@ -117,14 +117,10 @@
 
       <!-- Timer & Tombol Aksi -->
       <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm px-3 py-2 rounded-lg shadow-inner" title="Sisa waktu sesi">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="session-dot"></span>
-          <span id="session-countdown">Sisa 01:30:00</span>
-        </div>
-
-        <div class="flex items-center gap-1.5 bg-emerald-950 text-emerald-200 font-mono text-xs sm:text-sm px-3 py-2 rounded-lg" title="Durasi pengerjaan mapel ini">
-          <span>Durasi:</span>
-          <span id="elapsed-timer">00:00:00</span>
+        <div id="countdown-box" class="flex items-center gap-1.5 bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-inner" title="Sisa waktu pengerjaan mapel">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="countdown-dot"></span>
+          <span>Sisa:</span>
+          <span id="countdown-timer">70:00</span>
         </div>
 
         <button id="btn-mark-done" onclick="markCurrentDone()"
@@ -165,14 +161,12 @@
   <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
-    const SESSION_DURATION_SEC = 90 * 60; // 1,5 jam per sesi
-
     const exams = [
       {
         id: 'mapel-umum',
         session: 1,
         badge: 'Sesi 1',
-        recMinutes: 70,
+        durationSec: 70 * 60,
         label: 'Mapel Umum',
         desc: 'Soal akademik umum — beban hitung & analisis paling tinggi.',
         shortUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf53i2ZK10YloYJkLWQMS1_ZLHWiGWH-NiwVrTnCWEohC_PKA/viewform?usp=publish-editor',
@@ -182,7 +176,7 @@
         id: 'psikotes',
         session: 1,
         badge: 'Sesi 1',
-        recMinutes: 20,
+        durationSec: 20 * 60,
         label: 'Psikotes',
         desc: 'Tes karakter & verbal — pasangan ringan untuk mengimbangi Sesi 1.',
         shortUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdsCq3FgtffCEcbYoMGGnYFR4o44y4yAACutR6TvekvODM2fg/viewform?usp=publish-editor',
@@ -192,7 +186,7 @@
         id: 'bahasa-asing',
         session: 2,
         badge: 'Sesi 2',
-        recMinutes: 50,
+        durationSec: 50 * 60,
         label: 'Bahasa Asing',
         desc: 'Soal Bahasa Arab & Inggris — bacaan dan terjemahan.',
         shortUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfiUtY1C8B_pDdlEwnN1gp4IN_KmiIdH7PU9FBEQYNdCq0TVg/viewform?usp=publish-editor',
@@ -202,7 +196,7 @@
         id: 'imla-pegon',
         session: 2,
         badge: 'Sesi 2',
-        recMinutes: 40,
+        durationSec: 40 * 60,
         label: 'Imla Pegon',
         desc: 'Soal Fiqih, Tarikh, dan Tajwid beraksara Arab Pegon.',
         shortUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdXDm9UE5jCEkSg2OaJtGr_p9Gs_GkCA-PekAmNhcdk_dBgMg/viewform?usp=publish-editor',
@@ -210,71 +204,50 @@
       }
     ];
 
-    const STORAGE_KEY = 'spmb_smaqtyq1_status_v3';
-    let stateData = loadState();
+    const STORAGE_KEY = 'spmb_smaqtyq1_countdown_v1';
+    let progress = loadProgress();
     let activeExamId = null;
     let timerInterval = null;
+    let expiredNotified = {};
 
-    function defaultState() {
-      return {
-        exams: {},
-        sessions: {
-          1: { remaining: SESSION_DURATION_SEC, startedAt: null },
-          2: { remaining: SESSION_DURATION_SEC, startedAt: null }
-        }
-      };
-    }
-
-    function loadState() {
+    function loadProgress() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (!parsed || !parsed.sessions) return defaultState();
-        return {
-          exams: parsed.exams || {},
-          sessions: {
-            1: parsed.sessions[1] || { remaining: SESSION_DURATION_SEC, startedAt: null },
-            2: parsed.sessions[2] || { remaining: SESSION_DURATION_SEC, startedAt: null }
-          }
-        };
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
       } catch {
-        return defaultState();
+        return {};
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stateData));
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     }
 
-    function formatDuration(totalSeconds) {
+    function formatCountdown(totalSeconds) {
       const s = Math.max(0, Math.floor(totalSeconds));
-      const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const secs = String(s % 60).padStart(2, '0');
-      return `${hrs}:${mins}:${secs}`;
-    }
-
-    function getExamElapsed(id) {
-      const item = stateData.exams[id];
-      if (!item) return 0;
-      if (item.done) return item.elapsed || 0;
-      const running = item.startedAt ? Math.floor((Date.now() - item.startedAt) / 1000) : 0;
-      return (item.elapsed || 0) + running;
-    }
-
-    function getSessionRemaining(sessionNum) {
-      const sess = stateData.sessions[sessionNum];
-      if (!sess) return SESSION_DURATION_SEC;
-      const running = sess.startedAt ? Math.floor((Date.now() - sess.startedAt) / 1000) : 0;
-      return Math.max(0, (sess.remaining ?? SESSION_DURATION_SEC) - running);
-    }
-
-    function commitSessionTimer(sessionNum) {
-      const sess = stateData.sessions[sessionNum];
-      if (sess && sess.startedAt) {
-        const elapsed = Math.floor((Date.now() - sess.startedAt) / 1000);
-        sess.remaining = Math.max(0, (sess.remaining ?? SESSION_DURATION_SEC) - elapsed);
-        sess.startedAt = null;
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getRemainingSeconds(exam) {
+      const item = progress[exam.id];
+      if (!item) return exam.durationSec;
+      const baseRemaining = typeof item.remaining === 'number' ? item.remaining : exam.durationSec;
+      if (item.done) return Math.max(0, baseRemaining);
+      const running = item.startedAt ? Math.floor((Date.now() - item.startedAt) / 1000) : 0;
+      return Math.max(0, baseRemaining - running);
+    }
+
+    function commitRemaining(exam) {
+      const item = progress[exam.id];
+      if (!item || item.done || !item.startedAt) return;
+      const elapsed = Math.floor((Date.now() - item.startedAt) / 1000);
+      item.remaining = Math.max(0, (item.remaining ?? exam.durationSec) - elapsed);
+      item.startedAt = null;
     }
 
     function renderSessionCards(sessionNum, targetId) {
@@ -282,10 +255,11 @@
       const list = exams.filter(e => e.session === sessionNum);
 
       container.innerHTML = list.map((exam) => {
-        const item = stateData.exams[exam.id] || {};
+        const recMinutes = Math.round(exam.durationSec / 60);
+        const item = progress[exam.id] || {};
         const isDone = Boolean(item.done);
-        const hasTime = Boolean(item.elapsed || item.startedAt);
-        const elapsedText = hasTime ? formatDuration(getExamElapsed(exam.id)) : null;
+        const rem = getRemainingSeconds(exam);
+        const isStarted = Boolean(item.startedAt || (typeof item.remaining === 'number' && item.remaining < exam.durationSec));
 
         return `
           <div onclick="openExam('${exam.id}')"
@@ -293,7 +267,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-md">
-                  Rekomendasi: ${exam.recMinutes} mnt
+                  Timer: ${recMinutes} menit
                 </span>
                 ${isDone
                   ? `<span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">✓ Sudah Dikerjakan</span>`
@@ -305,8 +279,13 @@
             </div>
 
             <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-              <div class="text-xs text-slate-500 font-mono">
-                ${elapsedText ? `Durasi: <b class="text-slate-800">${elapsedText}</b>` : 'Siap dimulai'}
+              <div class="text-xs text-slate-600 font-mono">
+                ${isDone
+                  ? `Sisa: <b class="text-emerald-700">${formatCountdown(rem)}</b>`
+                  : isStarted
+                    ? `Sisa: <b class="${rem === 0 ? 'text-rose-600' : 'text-amber-700'}">${formatCountdown(rem)}</b>`
+                    : `Durasi: <b class="text-slate-800">${recMinutes}:00</b>`
+                }
               </div>
               <span class="text-xs font-bold ${isDone ? 'text-emerald-700' : 'text-amber-700'} group-hover:translate-x-0.5 transition">
                 ${isDone ? 'Lihat Form →' : 'Mulai Kerjakan →'}
@@ -320,17 +299,8 @@
     function renderMenu() {
       renderSessionCards(1, 'session-1-grid');
       renderSessionCards(2, 'session-2-grid');
-
-      const doneCount = exams.filter(e => stateData.exams[e.id]?.done).length;
+      const doneCount = exams.filter(e => progress[e.id]?.done).length;
       document.getElementById('progress-text').textContent = `${doneCount} / ${exams.length}`;
-      updateMenuSessionTimers();
-    }
-
-    function updateMenuSessionTimers() {
-      const rem1 = getSessionRemaining(1);
-      const rem2 = getSessionRemaining(2);
-      document.getElementById('session-1-timer').textContent = `Sisa Sesi 1: ${formatDuration(rem1)}`;
-      document.getElementById('session-2-timer').textContent = `Sisa Sesi 2: ${formatDuration(rem2)}`;
     }
 
     function openExam(id) {
@@ -338,49 +308,38 @@
       if (!exam) return;
 
       activeExamId = id;
-
-      if (!stateData.exams[id]) {
-        stateData.exams[id] = { elapsed: 0, done: false, startedAt: Date.now() };
-      } else if (!stateData.exams[id].done && !stateData.exams[id].startedAt) {
-        stateData.exams[id].startedAt = Date.now();
+      if (!progress[id]) {
+        progress[id] = { remaining: exam.durationSec, done: false, startedAt: Date.now() };
+      } else if (!progress[id].done && !progress[id].startedAt && (progress[id].remaining ?? exam.durationSec) > 0) {
+        progress[id].startedAt = Date.now();
       }
-
-      const sess = stateData.sessions[exam.session];
-      if (!sess.startedAt && (sess.remaining ?? SESSION_DURATION_SEC) > 0) {
-        sess.startedAt = Date.now();
-      }
-
-      saveState();
+      saveProgress();
 
       document.getElementById('menu-view').classList.add('hidden');
       document.getElementById('exam-view').classList.remove('hidden');
 
       document.getElementById('active-badge').textContent = exam.badge;
-      document.getElementById('active-rec').textContent = `Rekomendasi: ${exam.recMinutes} mnt`;
+      document.getElementById('active-rec').textContent = `Durasi: ${Math.round(exam.durationSec / 60)} mnt`;
       document.getElementById('active-title').textContent = `Ujian Seleksi — ${exam.label}`;
       document.getElementById('active-external').href = exam.shortUrl;
 
-      updateExamStatusUI();
+      updateExamUI(exam);
 
       document.getElementById('loader').classList.remove('hidden');
       document.getElementById('form-frame').src = exam.embedUrl;
 
-      startTimerLoop();
+      startTimerLoop(exam);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function backToMenu() {
       if (activeExamId) {
         const exam = exams.find(e => e.id === activeExamId);
-        const item = stateData.exams[activeExamId];
-        if (item && !item.done && item.startedAt) {
-          item.elapsed = (item.elapsed || 0) + Math.floor((Date.now() - item.startedAt) / 1000);
-          item.startedAt = null;
+        if (exam) {
+          commitRemaining(exam);
+          saveProgress();
         }
-        if (exam) commitSessionTimer(exam.session);
-        saveState();
       }
-
       stopTimerLoop();
       activeExamId = null;
       document.getElementById('form-frame').src = '';
@@ -392,65 +351,66 @@
     function markCurrentDone() {
       if (!activeExamId) return;
       const exam = exams.find(e => e.id === activeExamId);
-      const item = stateData.exams[activeExamId] || { elapsed: 0, done: false };
-
-      if (!item.done) {
-        if (item.startedAt) {
-          item.elapsed = (item.elapsed || 0) + Math.floor((Date.now() - item.startedAt) / 1000);
-          item.startedAt = null;
-        }
-        if (exam) commitSessionTimer(exam.session);
-        item.done = true;
-        stateData.exams[activeExamId] = item;
-        saveState();
-        updateExamStatusUI();
-        showToast('Status disimpan: Sudah Dikerjakan!');
-        setTimeout(() => backToMenu(), 900);
-      }
-    }
-
-    function updateExamStatusUI() {
-      const exam = exams.find(e => e.id === activeExamId);
       if (!exam) return;
 
-      const item = stateData.exams[activeExamId] || {};
+      commitRemaining(exam);
+      const item = progress[activeExamId] || { remaining: exam.durationSec, done: false };
+      item.done = true;
+      item.startedAt = null;
+      progress[activeExamId] = item;
+      saveProgress();
+
+      updateExamUI(exam);
+      showToast('Status disimpan: Sudah Dikerjakan!');
+      setTimeout(() => backToMenu(), 900);
+    }
+
+    function updateExamUI(exam) {
+      const item = progress[exam.id] || {};
+      const rem = getRemainingSeconds(exam);
       const doneBadge = document.getElementById('active-done-badge');
       const btnDone = document.getElementById('btn-mark-done');
-      const dot = document.getElementById('session-dot');
+      const box = document.getElementById('countdown-box');
+      const dot = document.getElementById('countdown-dot');
 
       if (item.done) {
         doneBadge.classList.remove('hidden');
         btnDone.textContent = '✓ Selesai';
         btnDone.disabled = true;
         btnDone.className = 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-800 cursor-default';
-        dot.classList.remove('animate-pulse', 'bg-amber-400');
+        box.className = 'flex items-center gap-1.5 bg-emerald-950 text-emerald-200 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-lg';
+        dot.classList.remove('animate-pulse', 'bg-amber-400', 'bg-rose-400');
         dot.classList.add('bg-emerald-400');
       } else {
         doneBadge.classList.add('hidden');
         btnDone.textContent = '✓ Tandai Selesai Dikerjakan';
         btnDone.disabled = false;
         btnDone.className = 'px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 transition shadow-sm';
-        dot.classList.add('animate-pulse', 'bg-amber-400');
-        dot.classList.remove('bg-emerald-400');
+
+        if (rem <= 300) {
+          box.className = 'flex items-center gap-1.5 bg-rose-950 text-rose-200 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-inner';
+          dot.classList.remove('bg-amber-400', 'bg-emerald-400');
+          dot.classList.add('bg-rose-400', 'animate-pulse');
+        } else {
+          box.className = 'flex items-center gap-1.5 bg-slate-900 text-amber-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-inner';
+          dot.classList.remove('bg-rose-400', 'bg-emerald-400');
+          dot.classList.add('bg-amber-400', 'animate-pulse');
+        }
       }
 
-      document.getElementById('elapsed-timer').textContent = formatDuration(getExamElapsed(activeExamId));
-      document.getElementById('session-countdown').textContent = `Sisa ${formatDuration(getSessionRemaining(exam.session))}`;
+      document.getElementById('countdown-timer').textContent = formatCountdown(rem);
     }
 
-    function startTimerLoop() {
+    function startTimerLoop(exam) {
       stopTimerLoop();
       timerInterval = setInterval(() => {
-        if (!activeExamId) return;
-        const exam = exams.find(e => e.id === activeExamId);
-        if (!exam) return;
+        if (!activeExamId || activeExamId !== exam.id) return;
+        const rem = getRemainingSeconds(exam);
+        updateExamUI(exam);
 
-        const rem = getSessionRemaining(exam.session);
-        document.getElementById('session-countdown').textContent = `Sisa ${formatDuration(rem)}`;
-        document.getElementById('elapsed-timer').textContent = formatDuration(getExamElapsed(activeExamId));
-
-        if (rem === 0) {
-          showToast('Waktu sesi telah habis!');
+        if (rem === 0 && !progress[exam.id]?.done && !expiredNotified[exam.id]) {
+          expiredNotified[exam.id] = true;
+          showToast(`Waktu ${exam.label} telah habis! Segera kirim jawaban.`);
         }
       }, 1000);
     }
@@ -463,9 +423,10 @@
     }
 
     function resetAllProgress() {
-      if (!confirm('Reset seluruh status selesai dan timer sesi di perangkat ini?')) return;
-      stateData = defaultState();
-      saveState();
+      if (!confirm('Reset seluruh status selesai dan hitung mundur mapel di perangkat ini?')) return;
+      progress = {};
+      expiredNotified = {};
+      saveProgress();
       renderMenu();
       showToast('Progres berhasil direset.');
     }
@@ -478,7 +439,7 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
     }
 
     function updateClock() {
@@ -491,7 +452,6 @@
         hour12: false
       }).replace(/\./g, ':');
       document.getElementById('clock').textContent = `${timeStr} WIB`;
-      if (!activeExamId) updateMenuSessionTimers();
     }
 
     updateClock();
